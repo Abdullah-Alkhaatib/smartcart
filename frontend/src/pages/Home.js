@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
-import { ShoppingCart, Star, TrendingUp, Zap, ChevronDown } from "lucide-react";
+import { ShoppingCart, Star, TrendingUp, Zap, ChevronDown, ChevronUp } from "lucide-react";
 import { useCart } from "../components/context/CartContext";
 import { useProductContext } from "../components/context/ProductContext";
 import API_URL from "../config/api";
@@ -48,7 +48,7 @@ export default function Home() {
         `${API_URL}/api/categories/get-all-categories`,
       );
       setCategories(data.slice(0, 6));
-    } catch {}
+    } catch { }
   }
 
   function handleAddToCart(product) {
@@ -241,9 +241,9 @@ export default function Home() {
                           <span className="current-price">
                             {product.discount > 0
                               ? (
-                                  product.price -
-                                  (product.price * product.discount) / 100
-                                ).toFixed(2)
+                                product.price -
+                                (product.price * product.discount) / 100
+                              ).toFixed(2)
                               : product.price}{" "}
                             د.ك
                           </span>
@@ -283,8 +283,17 @@ export default function Home() {
               })}
             </div>
 
-            {hasMoreProducts && (
-              <div className="load-more-wrapper">
+            <div className="load-more-wrapper">
+              {visibleCount > PRODUCTS_PER_BATCH ? (
+                <button
+                  type="button"
+                  className="load-more-btn load-more-btn--less"
+                  onClick={() => setVisibleCount(PRODUCTS_PER_BATCH)}
+                >
+                  <ChevronUp size={20} />
+                  <span>إظهار أقل</span>
+                </button>
+              ) : hasMoreProducts ? (
                 <button
                   type="button"
                   className="load-more-btn"
@@ -295,8 +304,8 @@ export default function Home() {
                   <ChevronDown size={20} />
                   <span>تحميل المزيد</span>
                 </button>
-              </div>
-            )}
+              ) : null}
+            </div>
           </>
         ) : (
           <div className="empty-state">

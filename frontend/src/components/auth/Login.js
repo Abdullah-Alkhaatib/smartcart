@@ -32,7 +32,8 @@ export default function Login() {
       toast.success("تم تسجيل الدخول بنجاح");
       navigate("/");
     } catch (error) {
-      toast.error("فشل تسجيل الدخول");
+      const backendMessage = error.response?.data?.message;
+      toast.error(backendMessage || "فشل تسجيل الدخول");
     } finally {
       setLoading(false);
     }
