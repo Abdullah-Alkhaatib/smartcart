@@ -137,12 +137,6 @@
   border-color: rgba(148, 163, 184, 0.14);
 }
 
-.user-app-shell .product-image,
-.user-app-shell .main-product-image,
-.user-app-shell .cart-item-image img {
-  background: transparent;
-}
-
 .user-app-shell .no-image-placeholder {
   color: #8492aa;
   background: linear-gradient(145deg, #182338, #101827);

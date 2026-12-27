@@ -102,7 +102,7 @@ export default function Navbar() {
     const query = searchInput.trim();
 
     if (!query) {
-    //   toast.error("يرجى إدخال كلمة للبحث");
+      //   toast.error("يرجى إدخال كلمة للبحث");
       return;
     }
 
@@ -118,7 +118,7 @@ export default function Navbar() {
           query: query,
         },
       });
-      
+
       setSearchInput("");
     } catch {
       toast.error("فشل تحميل نتائج البحث");

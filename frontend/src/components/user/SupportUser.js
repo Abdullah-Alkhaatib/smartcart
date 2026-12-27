@@ -277,11 +277,10 @@ export default function SupportUser() {
               return (
                 <div
                   key={item.key}
-                  className={`support-user__message ${
-                    msg.sender === "user"
+                  className={`support-user__message ${msg.sender === "user"
                       ? "support-user__message--me"
                       : "support-user__message--admin"
-                  }`}
+                    }`}
                 >
                   <p>{msg.message}</p>
                   <span>{item.time || "--:--"}</span>

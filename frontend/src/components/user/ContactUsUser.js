@@ -122,7 +122,7 @@ export default function ContactUsUser() {
             <PhoneCall size={20} />
             <div>
               <h4>رقم الهاتف</h4>
-              <p style={{direction: "ltr"}}>+965 5555 1234</p>
+              <p style={{ direction: "ltr" }}>+965 5555 1234</p>
             </div>
           </div>
           <div className="contact-info__card">
