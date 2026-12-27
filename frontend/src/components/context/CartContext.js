@@ -9,7 +9,7 @@ export const useCart = () => useContext(CartContext);
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [isFetchingCart, setIsFetchingCart] = useState(false);
 
   // Fetch cart items from the backend
   async function fetchCartItems() {
@@ -19,7 +19,7 @@ export const CartProvider = ({ children }) => {
       return;
     }
 
-    setLoading(true);
+    setIsFetchingCart(true);
     try {
       const res = await axios.get(`${API_URL}/api/cart/get-my-cart`, {
         headers: {
@@ -31,7 +31,7 @@ export const CartProvider = ({ children }) => {
       console.error("Error fetching cart items:", error);
       toast.error("فشل تحميل عناصر سلة التسوق");
     } finally {
-      setLoading(false);
+      setIsFetchingCart(false);
     }
   }
 
@@ -46,7 +46,6 @@ export const CartProvider = ({ children }) => {
       toast.error("يرجى تسجيل الدخول أولاً");
       return;
     }
-    setLoading(true);
     try {
       const res = await axios.post(
         `${API_URL}/api/cart/add-to-cart`,
@@ -66,8 +65,6 @@ export const CartProvider = ({ children }) => {
       toast.error(
         error.response?.data?.message || "فشل إضافة العنصر إلى سلة التسوق",
       );
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -78,7 +75,6 @@ export const CartProvider = ({ children }) => {
       toast.error("يرجى تسجيل الدخول أولاً");
       return;
     }
-    setLoading(true);
     try {
       const res = await axios.delete(`${API_URL}/api/cart/remove-cart-item`, {
         headers: { Authorization: `Bearer ${token}` },
@@ -90,8 +86,6 @@ export const CartProvider = ({ children }) => {
       toast.error(
         error.response?.data?.message || "فشل حذف العنصر من سلة التسوق",
       );
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -102,8 +96,6 @@ export const CartProvider = ({ children }) => {
       toast.error("يرجى تسجيل الدخول أولاً");
       return;
     }
-    setLoading(true);
-
     try {
       const res = await axios.put(
         `${API_URL}/api/cart/update-cart-item`,
@@ -117,8 +109,6 @@ export const CartProvider = ({ children }) => {
       toast.error(
         error.response?.data?.message || "فشل تحديث كمية العنصر في سلة التسوق",
       );
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -126,7 +116,7 @@ export const CartProvider = ({ children }) => {
     <CartContext.Provider
       value={{
         cartItems,
-        loading,
+        isFetchingCart,
         fetchCartItems,
         addToCart,
         removeFromCart,

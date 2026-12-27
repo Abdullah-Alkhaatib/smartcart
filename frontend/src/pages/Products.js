@@ -190,7 +190,6 @@ export default function Products() {
 
   useEffect(() => {
     getCategories();
-    getProducts();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -372,7 +371,7 @@ export default function Products() {
                   product.discount > 0
                     ? product.price - (product.price * product.discount) / 100
                     : product.price;
-                const hasDiscount = product.discount > 0;
+                const hasDiscount = totalStock > 0 && product.discount > 0;
 
                 return (
                   <div key={product._id} className="product-card">
@@ -476,22 +475,24 @@ export default function Products() {
 
                       {/* Price & Actions */}
                       <div className="product-footer">
-                        <div className="product-pricing">
-                          {hasDiscount ? (
-                            <>
+                        {totalStock > 0 && (
+                          <div className="product-pricing">
+                            {hasDiscount ? (
+                              <>
+                                <span className="current-price">
+                                  {finalPrice.toFixed(2)} د.ك
+                                </span>
+                                <span className="old-price">
+                                  {product.price.toFixed(2)} د.ك
+                                </span>
+                              </>
+                            ) : (
                               <span className="current-price">
-                                {finalPrice.toFixed(2)} د.ك
-                              </span>
-                              <span className="old-price">
                                 {product.price.toFixed(2)} د.ك
                               </span>
-                            </>
-                          ) : (
-                            <span className="current-price">
-                              {product.price.toFixed(2)} د.ك
-                            </span>
-                          )}
-                        </div>
+                            )}
+                          </div>
+                        )}
 
                         <div className="product-actions">
                           <button

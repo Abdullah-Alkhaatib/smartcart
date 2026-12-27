@@ -124,8 +124,14 @@ export default function ProductDetails() {
   }
 
   const selectedImage = product.images[selectedImageIndex];
+  const totalStock = product.images.reduce(
+    (sum, image) => sum + (image?.stock || 0),
+    0,
+  );
+  const isOutOfStock = totalStock === 0;
+  const hasDiscount = !isOutOfStock && product.discount > 0;
   const finalPrice =
-    product.discount > 0
+    hasDiscount
       ? (product.price - (product.price * product.discount) / 100).toFixed(2)
       : product.price;
   // product JSON-LD removed
@@ -150,9 +156,11 @@ export default function ProductDetails() {
               alt={product.name}
               className="main-product-image"
             />
-            {product.discount > 0 && (
+            {isOutOfStock ? (
+              <span className="details-out-of-stock-badge">غير متوفر</span>
+            ) : hasDiscount ? (
               <span className="discount-badge">-{product.discount}%</span>
-            )}
+            ) : null}
           </div>
 
           {/* الألوان المتاحة */}
@@ -198,22 +206,26 @@ export default function ProductDetails() {
           <p className="product-details-description">{product.description}</p>
 
           {/* السعر */}
-          <div className="price-section">
-            <div className="price-wrapper">
-              <span className="final-price">{finalPrice} د.ك</span>
-              {product.discount > 0 && (
-                <span className="original-price">{product.price} د.ك</span>
+          {!isOutOfStock && (
+            <div className="price-section">
+              <div className="price-wrapper">
+                <span className="final-price">{finalPrice} د.ك</span>
+                {hasDiscount && (
+                  <span className="original-price">{product.price} د.ك</span>
+                )}
+              </div>
+              {hasDiscount && (
+                <div className="savings">
+                  توفير {(product.price - finalPrice).toFixed(2)} د.ك
+                </div>
               )}
             </div>
-            {product.discount > 0 && (
-              <div className="savings">
-                توفير {(product.price - finalPrice).toFixed(2)} د.ك
-              </div>
-            )}
-          </div>
+          )}
 
           {/* الكمية المتاحة */}
-          <div className="stock-section">
+          <div
+            className={`stock-section ${selectedImage.stock > 0 ? "" : "out-of-stock"}`}
+          >
             <Package size={18} />
             <span>
               {selectedImage.stock > 0

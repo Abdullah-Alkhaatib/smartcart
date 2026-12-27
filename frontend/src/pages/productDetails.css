@@ -25,6 +25,11 @@
   background: var(--color-danger); color: #fff; font-size: 0.85rem; font-weight: 800;
   box-shadow: 0 4px 14px rgba(239,68,68,0.35); animation: blink 2s infinite;
 }
+.details-out-of-stock-badge {
+  position: absolute; top: 1.2rem; right: 1.2rem; padding: 0.55rem 1rem;
+  border: 1px solid rgba(252, 165, 165, 0.35); border-radius: var(--radius-full);
+  background: #3a202b; color: #fecaca; font-size: 0.85rem; font-weight: 800;
+}
 
 /* Colors */
 .color-selector { padding: 1.4rem; border-radius: 16px; border: 1px solid var(--border); background: #fff; box-shadow: var(--shadow-sm); }
@@ -56,6 +61,7 @@
 
 /* Stock */
 .stock-section { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.3rem; border-radius: var(--radius-full); background: #ecfdf5; color: #059669; font-size: 0.9rem; font-weight: 700; width: fit-content; border: 1px solid #a7f3d0; }
+.stock-section.out-of-stock { background: #3a202b; color: #fecaca; border-color: #65303b; }
 
 /* Quantity */
 .quantity-section { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }

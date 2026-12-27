@@ -18,7 +18,7 @@ export default function Cart() {
   const PRODUCT_DESCRIPTION_LIMIT = 100;
   const {
     cartItems,
-    loading,
+    isFetchingCart,
     removeFromCart,
     updateCartQuantity,
     fetchCartItems,
@@ -161,7 +161,7 @@ export default function Cart() {
     }
   };
 
-  if (loading) {
+  if (isFetchingCart) {
     return (
       <div className="cart-loading">
         <div className="loading-spinner-cart"></div>

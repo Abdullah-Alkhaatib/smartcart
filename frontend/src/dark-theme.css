@@ -1,0 +1,438 @@
+.user-app-shell {
+  --color-dark: #f1f5f9;
+  --color-dark-2: #d3dced;
+  --color-muted: #9aa9bf;
+  --color-light: #0a0f1d;
+  --color-white: #131b2b;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: #354158;
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.2);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 22px 54px rgba(0, 0, 0, 0.36);
+
+  color: #e2e8f0;
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(99, 102, 241, 0.2), transparent 46%),
+    linear-gradient(180deg, #0d1323 0%, #090e1b 65%, #0b1020 100%);
+  color-scheme: dark;
+}
+
+.user-app-shell .navbar {
+  background: rgba(10, 15, 29, 0.86);
+  border-color: rgba(148, 163, 184, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.user-app-shell .search-form,
+.user-app-shell .search-form:focus-within,
+.user-app-shell .nav-link,
+.user-app-shell .nav-select,
+.user-app-shell .navbar-cart,
+.user-app-shell .navbar-login-button,
+.user-app-shell .close-filters,
+.user-app-shell .mobile-filter-toggle,
+.user-app-shell .view-details-btn,
+.user-app-shell .sr-details-btn,
+.user-app-shell .back-button,
+.user-app-shell .quantity-controls,
+.user-app-shell .quantity-btn {
+  color: #e2e8f0;
+  background-color: #151e30;
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+.user-app-shell .navbar-logo,
+.user-app-shell .search-input,
+.user-app-shell .nav-select,
+.user-app-shell .navbar-cart,
+.user-app-shell .navbar-login-button {
+  color: #e2e8f0;
+}
+
+.user-app-shell .search-form:focus-within {
+  border-color: #818cf8;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+}
+
+.user-app-shell .nav-link:hover,
+.user-app-shell .navbar-cart:hover,
+.user-app-shell .view-details-btn:hover,
+.user-app-shell .sr-details-btn:hover,
+.user-app-shell .quantity-btn:hover:not(:disabled) {
+  color: #fff;
+  background: #4f46e5;
+  border-color: #6366f1;
+}
+
+.user-app-shell .navbar-user-fallback {
+  background: #24234a;
+  color: #c4b5fd;
+}
+
+.user-app-shell .navbar-register-button {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+}
+
+.user-app-shell .products-page,
+.user-app-shell .sr-page,
+.user-app-shell .cart-page,
+.user-app-shell .profile-user-page {
+  background: transparent;
+}
+
+.user-app-shell .products-header {
+  background: linear-gradient(120deg, #292568 0%, #5141a5 52%, #793bbb 100%);
+}
+
+.user-app-shell .filters-sidebar,
+.user-app-shell .products-toolbar,
+.user-app-shell .no-products,
+.user-app-shell .product-card,
+.user-app-shell .sr-empty-card,
+.user-app-shell .categories-header,
+.user-app-shell .categories-state,
+.user-app-shell .category-card,
+.user-app-shell .main-image-wrapper,
+.user-app-shell .color-selector,
+.user-app-shell .color-option,
+.user-app-shell .price-section,
+.user-app-shell .quantity-controls,
+.user-app-shell .cart-items-section,
+.user-app-shell .cart-item,
+.user-app-shell .cart-summary,
+.user-app-shell .profile-card,
+.user-app-shell .uord-card {
+  background: linear-gradient(145deg, #151e30 0%, #111827 100%);
+  border-color: rgba(148, 163, 184, 0.16);
+  color: #e2e8f0;
+}
+
+.user-app-shell .product-card,
+.user-app-shell .category-card,
+.user-app-shell .cart-item,
+.user-app-shell .profile-card,
+.user-app-shell .uord-card {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
+  transition:
+    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 280ms ease,
+    border-color 280ms ease;
+}
+
+.user-app-shell .product-card:hover,
+.user-app-shell .category-card:hover,
+.user-app-shell .cart-item:hover,
+.user-app-shell .profile-card:hover,
+.user-app-shell .uord-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(129, 140, 248, 0.45);
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.34), 0 0 24px rgba(99, 102, 241, 0.08);
+}
+
+.user-app-shell .product-image-wrapper,
+.user-app-shell .main-image-wrapper,
+.user-app-shell .cart-item-image,
+.user-app-shell .category-card__media {
+  background: #0c1322;
+  border-color: rgba(148, 163, 184, 0.14);
+}
+
+.user-app-shell .product-image,
+.user-app-shell .main-product-image,
+.user-app-shell .cart-item-image img {
+  background: transparent;
+}
+
+.user-app-shell .no-image-placeholder {
+  color: #8492aa;
+  background: linear-gradient(145deg, #182338, #101827);
+}
+
+.user-app-shell .product-colors,
+.user-app-shell .cart-items-header,
+.user-app-shell .cart-item-meta,
+.user-app-shell .summary-row,
+.user-app-shell .summary-total {
+  border-color: rgba(148, 163, 184, 0.16);
+}
+
+.user-app-shell .color-chip {
+  border-color: #64748b;
+}
+
+.user-app-shell .color-chip.active {
+  box-shadow: 0 0 0 3px #a5b4fc;
+}
+
+.user-app-shell .category-card__media {
+  background: linear-gradient(135deg, #25224e 0%, #30224d 50%, #153141 100%);
+}
+
+.user-app-shell .category-card__fallback {
+  color: #c4b5fd;
+}
+
+.user-app-shell .category-badge,
+.user-app-shell .cart-item-color,
+.user-app-shell .cart-item-category,
+.user-app-shell .uord-meta,
+.user-app-shell .uord-items li {
+  background: #1c273a;
+  border-color: rgba(148, 163, 184, 0.18);
+  color: #dbe5f3;
+}
+
+.user-app-shell .product-details-description,
+.user-app-shell .filter-section-title,
+.user-app-shell .filter-section-title h4,
+.user-app-shell .checkbox-label,
+.user-app-shell .radio-label,
+.user-app-shell .products-count,
+.user-app-shell .cart-item-color,
+.user-app-shell .cart-item-category,
+.user-app-shell .price-value,
+.user-app-shell .summary-row,
+.user-app-shell .payment-method-label,
+.user-app-shell .uord-meta p,
+.user-app-shell .uord-items li {
+  color: #c4cfdf;
+}
+
+.user-app-shell .cart-items-header {
+  background: linear-gradient(135deg, #1a2539, #141d2e);
+}
+
+.user-app-shell .cart-item-image img {
+  padding: 0.45rem;
+  border-radius: 12px;
+}
+
+.user-app-shell .payment-option,
+.user-app-shell .uord-pagination button {
+  background: #1b2639;
+  border-color: rgba(148, 163, 184, 0.2);
+  color: #dbe5f3;
+}
+
+.user-app-shell .payment-option:hover,
+.user-app-shell .payment-option.is-active {
+  background: rgba(99, 102, 241, 0.2);
+  border-color: #818cf8;
+  color: #c7d2fe;
+}
+
+.user-app-shell .filter-checkbox:hover,
+.user-app-shell .filter-radio:hover {
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.user-app-shell .checkbox-custom,
+.user-app-shell .radio-custom {
+  background: #111827;
+  border-color: #64748b;
+}
+
+.user-app-shell .filter-radio input[type="radio"]:checked~.radio-custom {
+  background: #111827;
+}
+
+.user-app-shell input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.search-input),
+.user-app-shell textarea,
+.user-app-shell select {
+  color: #e2e8f0;
+  background-color: #111827;
+  border-color: rgba(148, 163, 184, 0.24);
+}
+
+.user-app-shell input::placeholder,
+.user-app-shell textarea::placeholder {
+  color: #8290a7;
+}
+
+.user-app-shell .site-footer {
+  border-color: rgba(148, 163, 184, 0.18);
+  background: linear-gradient(180deg, #080d18 0%, #0d1423 100%);
+}
+
+.user-app-shell .sr-empty {
+  background: transparent;
+}
+
+.user-app-shell .categories-page,
+.user-app-shell .categories-header {
+  background-color: transparent;
+}
+
+.user-app-shell .categories-header {
+  background-image: linear-gradient(145deg, #171f33, #111827);
+}
+
+.user-app-shell .categories-state--loading {
+  color: #bfdbfe;
+  background: #17243b;
+  border-color: #334d78;
+}
+
+.user-app-shell .categories-state--error {
+  color: #fecaca;
+  background: #321b28;
+  border-color: #65303b;
+}
+
+.user-app-shell .uord-root {
+  color: #e2e8f0;
+}
+
+.user-app-shell .uord-card-top h3,
+.user-app-shell .uord-meta strong,
+.user-app-shell .uord-pagination button {
+  color: #f1f5f9;
+}
+
+.user-app-shell .uord-card-top p,
+.user-app-shell .uord-state,
+.user-app-shell .uord-state-small,
+.user-app-shell .uord-pagination span {
+  color: #9aa9bf;
+}
+
+.user-app-shell .uord-status.is-pending {
+  color: #fdba74;
+  background: #392b1b;
+  border-color: #654923;
+}
+
+.user-app-shell .uord-status.is-confirmed {
+  color: #93c5fd;
+  background: #172a43;
+  border-color: #2b4a70;
+}
+
+.user-app-shell .uord-status.is-shipped {
+  color: #c4b5fd;
+  background: #292044;
+  border-color: #4a3973;
+}
+
+.user-app-shell .uord-status.is-delivered {
+  color: #6ee7b7;
+  background: #12352c;
+  border-color: #23604c;
+}
+
+.user-app-shell .uord-status.is-cancelled {
+  color: #fca5a5;
+  background: #3a202b;
+  border-color: #65303b;
+}
+
+.user-app-shell .uord-pagination button:disabled {
+  color: #75839a;
+  background: #151e30;
+}
+
+.user-app-shell .contact-us,
+.user-app-shell .support-user {
+  color: #e2e8f0;
+}
+
+.user-app-shell .contact-us__header,
+.user-app-shell .support-user__header,
+.user-app-shell .profile-card-header {
+  background: linear-gradient(145deg, #1a2539, #141d2e);
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+.user-app-shell .contact-us__header p,
+.user-app-shell .support-user__headline p,
+.user-app-shell .profile-image-hint {
+  color: #a7b4c8;
+}
+
+.user-app-shell .contact-form,
+.user-app-shell .support-user__chat-box {
+  background: #131b2b;
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+.user-app-shell .contact-form__group label,
+.user-app-shell .profile-card-header h2,
+.user-app-shell .form-group label {
+  color: #e2e8f0;
+}
+
+.user-app-shell .support-user__chat-header,
+.user-app-shell .support-user__messages,
+.user-app-shell .support-user__composer {
+  background: #101827;
+  border-color: rgba(148, 163, 184, 0.16);
+  color: #dbe5f3;
+}
+
+.user-app-shell .support-user__message--me {
+  background: #202b49;
+  border-color: #354675;
+  color: #e0e7ff;
+}
+
+.user-app-shell .support-user__message--admin {
+  background: #1c273a;
+  border-color: #354158;
+  color: #e2e8f0;
+}
+
+.user-app-shell .support-user__message span,
+.user-app-shell .support-user__chat-header small {
+  color: #a7b4c8;
+}
+
+.user-app-shell .support-user__date-separator span {
+  background: #202b40;
+  border-color: #354158;
+  color: #cbd5e1;
+}
+
+.user-app-shell .contact-form__group input:focus,
+.user-app-shell .contact-form__group textarea:focus,
+.user-app-shell .support-user__composer input:focus {
+  background: #151e30;
+  border-color: #818cf8;
+}
+
+.user-app-shell .profile-card-header {
+  border-bottom-color: rgba(148, 163, 184, 0.16);
+}
+
+.user-app-shell .profile-image-section {
+  border-bottom-color: rgba(148, 163, 184, 0.16);
+}
+
+.user-app-shell .sr-empty-card h2 {
+  color: #f1f5f9;
+}
+
+.user-app-shell .sr-empty-text {
+  color: #a7b4c8;
+}
+
+.user-app-shell .cart-item-remove {
+  background: #3a202b;
+}
+
+.user-app-shell .back-button:hover,
+.user-app-shell .mobile-filter-toggle:hover,
+.user-app-shell .close-filters:hover {
+  background: #202b40;
+}
+
+.user-app-shell .search-input {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .user-app-shell .product-card,
+  .user-app-shell .category-card {
+    animation: fadeInUp 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}

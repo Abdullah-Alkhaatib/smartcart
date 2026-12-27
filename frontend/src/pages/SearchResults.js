@@ -188,7 +188,7 @@ export default function SearchResults() {
             const totalStock = getTotalStock(product);
             const selectedImage = getSelectedImage(product);
             const uniqueColorImages = getUniqueColorImages(product.images);
-            const hasDiscount = product.discount > 0;
+            const hasDiscount = totalStock > 0 && product.discount > 0;
 
             return (
               <article
@@ -289,26 +289,28 @@ export default function SearchResults() {
                   )}
 
                   <div className="product-footer sr-footer">
-                    <div className="product-pricing sr-price-block">
-                      {hasDiscount ? (
-                        <>
+                    {totalStock > 0 && (
+                      <div className="product-pricing sr-price-block">
+                        {hasDiscount ? (
+                          <>
+                            <span className="current-price sr-price-new">
+                              {calculateFinalPrice(
+                                product.price,
+                                product.discount,
+                              )}{" "}
+                              د.ك
+                            </span>
+                            <span className="old-price sr-price-old">
+                              {product.price.toFixed(2)} د.ك
+                            </span>
+                          </>
+                        ) : (
                           <span className="current-price sr-price-new">
-                            {calculateFinalPrice(
-                              product.price,
-                              product.discount,
-                            )}{" "}
-                            د.ك
-                          </span>
-                          <span className="old-price sr-price-old">
                             {product.price.toFixed(2)} د.ك
                           </span>
-                        </>
-                      ) : (
-                        <span className="current-price sr-price-new">
-                          {product.price.toFixed(2)} د.ك
-                        </span>
-                      )}
-                    </div>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   <div className="sr-actions">

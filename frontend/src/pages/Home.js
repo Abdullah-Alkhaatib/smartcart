@@ -194,7 +194,7 @@ export default function Home() {
             <div className="products-grid">
               {displayedProducts.map((product) => {
                 const totalStock = getTotalStock(product);
-                const hasDiscount = product.discount > 0;
+                const hasDiscount = totalStock > 0 && product.discount > 0;
 
                 return (
                   <div key={product._id} className="product-card">
@@ -237,22 +237,24 @@ export default function Home() {
                       </p>
 
                       <div className="product-footer">
-                        <div className="product-price">
-                          <span className="current-price">
-                            {product.discount > 0
-                              ? (
-                                product.price -
-                                (product.price * product.discount) / 100
-                              ).toFixed(2)
-                              : product.price}{" "}
-                            د.ك
-                          </span>
-                          {product.discount > 0 && (
-                            <span className="old-price">
-                              {product.price} د.ك
+                        {totalStock > 0 && (
+                          <div className="product-price">
+                            <span className="current-price">
+                              {hasDiscount
+                                ? (
+                                  product.price -
+                                  (product.price * product.discount) / 100
+                                ).toFixed(2)
+                                : product.price}{" "}
+                              د.ك
                             </span>
-                          )}
-                        </div>
+                            {hasDiscount && (
+                              <span className="old-price">
+                                {product.price} د.ك
+                              </span>
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       <div className="product-actions">

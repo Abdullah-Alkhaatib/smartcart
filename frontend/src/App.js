@@ -17,6 +17,7 @@ import Categories from "./pages/Categories.js";
 import ContactUsUser from "./components/user/ContactUsUser.js";
 import SupportUser from "./components/user/SupportUser.js";
 import OrdersUser from "./components/user/OrdersUser.js";
+import "./dark-theme.css";
 // SeoManager removed per request
 
 function App() {

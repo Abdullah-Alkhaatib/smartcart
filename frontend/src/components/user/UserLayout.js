@@ -8,7 +8,7 @@ export default function UserLayout() {
   return (
     <ProductProvider>
       <CartProvider>
-         <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
+         <div className="user-app-shell" style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
            <Navbar />
 
           {/* <main style={{ flex: 1, padding: "20px" }}> */}
